@@ -13,6 +13,35 @@ NumPy is written in C and hasn't fundamentally changed in 20 years. It's single-
 Polars proved you can rewrite the data layer in Rust and win. mohu is that same bet, one layer down.
 
 ## what's coming
+## System Workflow
+
+### How Mohu Works
+
+1. The user interacts with Mohu through the Python API.
+2. PyO3 bindings connect Python with the Rust backend.
+3. The Rust core engine processes execution logic.
+4. Rayon enables parallel task execution.
+5. SIMD optimizations improve computational performance.
+6. Apache Arrow supports efficient columnar data interoperability.
+7. Results are returned back to Python.
+
+```mermaid
+flowchart LR
+
+A[Python User]
+B[Python API]
+C[PyO3 Bindings]
+D[Rust Core Engine]
+E[Rayon Parallelism]
+F[SIMD Optimization]
+G[Apache Arrow]
+
+A --> B --> C --> D
+D --> E
+D --> F
+D --> G
+```
+
 
 - N-dimensional arrays with a NumPy-compatible API
 - Parallel operations by default via Rayon
